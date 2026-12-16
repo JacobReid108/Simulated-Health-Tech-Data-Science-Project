@@ -3,7 +3,7 @@ Email: jacobreid108@gmail.com
 
 # Wearable Device Health Data Analysis
 
-An end-to-end data cleaning and exploratory analysis of a simulated multi-user
+A data cleaning and exploratory analysis of a simulated multi-user
 wearable dataset, demonstrating a full data science workflow from raw CSV to
 statistical insights.
 
@@ -13,11 +13,7 @@ statistical insights.
 
 ## Overview
 
-Wearable devices generate complex messy health data, but raw
-sensor output is rarely analysis-ready. This project takes a realistic wearable
-dataset (5 users × 60 days of activity, sleep, heart rate, and SpO2 data), cleans
-it through a documented pipeline, engineers useful features, and extracts patterns
-about sleep, activity, and health.
+This project takes a simulated wearable dataset (5 users × 60 days of activity, sleep, heart rate, and SpO2 data), cleans it through a documented pipeline, engineers useful features, and extracts patterns about sleep, activity, and health.
 
 The goal is to demonstrate the full analyst workflow: 
 - Data quality assessment,
@@ -32,31 +28,23 @@ All applied to a realistic health tech use case.
 
 ## Key Findings
 
-- **Strong mechanical correlations:** Steps, calories burned, and active minutes
-  are near-perfectly correlated (Spearman r > 0.96 for all pairs). This confirms
-  the three metrics capture the same underlying activity dimension; a single
-  activity measure would suffice for most analyses.
+- **Strong activity correlations:** Steps, calories burned, and active minutes
+  are highly correlated (Spearman r > 0.96 for all pairs). This confirms
+  the three metrics capture the same underlying activity.
 
 - **No significant weekend effect:** Weekend steps averaged ~3.3% higher than
   weekday steps, but the difference was not statistically significant
-  (Welch's t-test, p = 0.314). We found no evidence that activity patterns shift
+  (p = 0.314). No evidence was found that suggests activity patterns shift
   meaningfully across the week.
 
-- **Sleep quality was not associated with activity:** Average steps did not
-  differ significantly across sleep quality categories (one-way ANOVA, p = 0.719).
-  Mean sleep values were nearly identical across groups (Poor: 6.09h, Fair: 6.40h,
-  Good: 6.27h, Excellent: 6.32h), suggesting sleep *quality* as recorded here
-  does not predict next-day activity.
+- **Sleep quality was not associated with sleep length:** The relationship between 
+  sleep quality and sleep length was non-significant (p = 0.575). Mean sleep values were nearly identical across groups (Poor: 6.09h, Fair: 6.40h, Good: 6.27h, Excellent: 6.32h), further emphasising the absence of a relationship between the two sleep variables.
 
-- **Sleep duration and activity were essentially uncorrelated** (r ≈ 0.0),
-  reinforcing the absence of a sleep-activity relationship in this dataset.
-
-**Overall conclusion:** only mechanical correlations held up under statistical
+**Overall conclusion:** Only mechanical correlations held up under statistical
 testing. The behavioural patterns expected in real-world wearable data (weekend
-effects, sleep-activity links) were not detected here — a finding that could
-reflect limitations of the simulated dataset, or a genuine absence of these
-effects in this population. Distinguishing these explanations would require real
-wearable data with a larger and more diverse sample.
+effects, sleep variable links) were not detected here, a finding that could
+reflect limitations of the simulated dataset. Distinguishing these explanations 
+would require real wearable data with a larger and more diverse sample.
 
 ---
 
@@ -73,9 +61,9 @@ wearable data with a larger and more diverse sample.
   - `sleep_hours`, `sleep_quality` — sleep metrics
   - `exercise_type` — activity category (Running / Cycling / Strength / Yoga / Walking)
 
-The dataset intentionally contains realistic issues: missing values, impossible
+The dataset intentionally contains realistic issues e.g. missing values, impossible
 readings (HR = 0, SpO2 = 150%), duplicate rows, mixed-casing categories, and
-inconsistent date formats. All are addressed in the cleaning pipeline — see the
+inconsistent date formats. All are addressed in the cleaning pipeline. See the
 notebook's cleaning section for documented reasoning on each decision.
 
 ---
@@ -100,10 +88,3 @@ notebook — including a bug I found and fixed in the datetime parsing (mixed-fo
 ambiguity that silently flipped day/month on 20 rows).
 
 ---
-
-## How to Run
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/JacobReid108/Project.git
-   cd Project
